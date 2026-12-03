@@ -1,21 +1,18 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const container = document.querySelector(".container");
-
 
     if (!container) {
         return;
     }
 
-    
     const navbar = document.createElement("nav");
 
     navbar.className = "navbar";
 
     navbar.innerHTML = `
-        <a href="#top" class="logo">
-            Personal Profile
-        </a>
+        <a href="#top" class="logo">Personal Profile</a>
 
         <button class="menu-toggle"
                 aria-label="Toggle navigation"
@@ -35,7 +32,6 @@ document.addEventListener("DOMContentLoaded", function () {
     `;
 
     document.body.prepend(navbar);
-
 
     const menuToggle = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector(".nav-links");
@@ -65,7 +61,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     });
-
 
     const sectionIDs = {
         "Education / Achievements": "education",
@@ -117,7 +112,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
     const profileInfo = document.querySelector(".profile-info");
 
     if (profileInfo) {
@@ -141,8 +135,6 @@ document.addEventListener("DOMContentLoaded", function () {
         profileInfo.appendChild(explore);
 
     }
-
-
 
     const galleryImage = document.querySelector(".gallery-image");
 
@@ -211,8 +203,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
-
     const websiteLinks = document.querySelectorAll(
         "#favorite-websites a"
     );
@@ -224,7 +214,6 @@ document.addEventListener("DOMContentLoaded", function () {
         link.rel = "noopener noreferrer";
 
     });
-
 
     const cards = document.querySelectorAll(".profile-card");
 
@@ -256,7 +245,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
     const backToTop = document.querySelector(".back-to-top");
 
     if (backToTop) {
@@ -264,7 +252,6 @@ document.addEventListener("DOMContentLoaded", function () {
         backToTop.textContent = "Back to Top ↑";
 
     }
-
 
     const footer = document.createElement("footer");
 
