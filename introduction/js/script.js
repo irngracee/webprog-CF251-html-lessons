@@ -1,24 +1,20 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     const container = document.querySelector(".container");
-    const chania = document.querySelector(".grid-container");
+
 
     if (!container) {
         return;
     }
 
-
-    if (chania) {
-        container.after(chania);
-    }
-
+    
     const navbar = document.createElement("nav");
 
     navbar.className = "navbar";
 
     navbar.innerHTML = `
         <a href="#top" class="logo">
-            irene's corner ♡
+            Personal Profile
         </a>
 
         <button class="menu-toggle"
@@ -39,6 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
     `;
 
     document.body.prepend(navbar);
+
 
     const menuToggle = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector(".nav-links");
@@ -129,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         welcome.className = "welcome-label";
 
-        welcome.textContent = "WELCOME TO MY LITTLE CORNER";
+        welcome.textContent = "WELCOME TO MY WEBSITE";
 
         profileInfo.prepend(welcome);
 
@@ -139,11 +136,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         explore.className = "explore-button";
 
-        explore.textContent = "Get to Know Me ♡";
+        explore.textContent = "Get to Know Me";
 
         profileInfo.appendChild(explore);
 
     }
+
 
 
     const galleryImage = document.querySelector(".gallery-image");
@@ -180,7 +178,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     aria-label="Close picture">
                 &times;
             </button>
+
             <img alt="Full-size gallery picture">
+
             <p>My Dream Bike</p>
         `;
 
@@ -210,6 +210,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
+
 
 
     const websiteLinks = document.querySelectorAll(
@@ -272,7 +273,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const year = new Date().getFullYear();
 
     footer.innerHTML = `
-        <p>Made with ♡ by Irene Grace A. Gabuyo</p>
+        <p>Irene Grace A. Gabuyo</p>
 
         <p>BS Computer Science — Cybersecurity and Forensics</p>
 
