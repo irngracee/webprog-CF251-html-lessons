@@ -2181,3 +2181,243 @@ body.dark-mode .loader {
     }
 
 }
+.album-intro {
+    color: var(--moss);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+.album-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    background: var(--ivory);
+    color: var(--forest);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 15px;
+    min-width: 0;
+    box-shadow: 5px 6px 0 var(--gold);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.album-card::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 100px;
+    height: 24px;
+    background: var(--gold);
+    opacity: 0.8;
+    transform: translateX(-50%) rotate(-5deg);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.album-card:nth-child(even)::before {
+    transform: translateX(-50%) rotate(5deg);
+}
+
+.album-card:hover {
+    transform: translateY(-7px) rotate(-1deg);
+    box-shadow: 7px 10px 0 var(--gold);
+}
+
+.album-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--beige);
+}
+
+.album-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.album-card:hover .album-cover img {
+    transform: scale(1.05);
+}
+
+.album-information {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    padding: 25px 10px 10px;
+}
+
+.album-number {
+    color: var(--hunter);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.album-title {
+    font-family: "Playfair Display", Georgia, serif;
+    color: var(--forest);
+    font-size: clamp(30px, 5vw, 45px);
+    font-style: italic;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.album-description {
+    color: var(--moss);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.album-count {
+    color: var(--hunter);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+
+.album-open {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--gold);
+    padding-top: 15px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.album-open i {
+    font-size: 18px;
+}
+
+.album-footer {
+    text-align: center;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    color: var(--moss);
+    font-size: 15px;
+    margin-top: 40px;
+}
+
+.album-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.album-heading {
+    margin-bottom: 35px;
+}
+
+.album-heading span {
+    color: var(--hunter);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.album-heading h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(35px, 6vw, 60px);
+    font-style: italic;
+    color: var(--forest);
+    margin: 10px 0;
+}
+
+.album-heading p {
+    color: var(--moss);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.album-card:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 5px;
+}
+
+@media screen and (max-width: 600px) {
+
+    .album-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .album-card {
+        padding: 8px;
+        box-shadow: 3px 4px 0 var(--gold);
+    }
+
+    .album-card::before {
+        width: 55px;
+        height: 15px;
+        top: -7px;
+    }
+
+    .album-information {
+        padding: 15px 4px 5px;
+    }
+
+    .album-title {
+        font-size: 26px;
+    }
+
+    .album-number,
+    .album-count {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .album-description {
+        font-size: 10px;
+    }
+
+    .album-open {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .album-open i {
+        font-size: 13px;
+    }
+
+    .album-footer {
+        font-size: 12px;
+        margin-top: 30px;
+    }
+
+    .album-intro {
+        font-size: 12px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .album-card,
+    .album-cover img {
+        transition: none;
+    }
+
+    .album-card:hover,
+    .album-card:hover .album-cover img {
+        transform: none;
+    }
+
+}

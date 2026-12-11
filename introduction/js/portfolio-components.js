@@ -2,7 +2,7 @@ function mountPortfolioComponent() {
     const container = document.getElementById("gallery-app");
 
     if (!window.Vue) {
-        container.textContent = "This section could not load. Refresh the page to try again.";
+        container.textContent = "Photo Gallery could not load.";
         return null;
     }
 
@@ -11,47 +11,119 @@ function mountPortfolioComponent() {
     const PhotoGallery = {
         data() {
             return {
+                activeAlbum: null,
                 selected: null,
-                photos: [
-                    { src: "images/photo%20gallery/graduation%20pic%20in%20peace%20sign.jpg", alt: "Friends in blue graduation stoles posing with peace signs" },
-                    { src: "images/photo%20gallery/photo_6061929718346356658_y.jpg", alt: "Personal gallery photo 2" },
-                    { src: "images/photo%20gallery/photo_6091379858123460322_w.jpg", alt: "Personal gallery photo 3" },
-                    { src: "images/photo%20gallery/photo_6091379858123460330_w.jpg", alt: "Personal gallery photo 4" },
-                    { src: "images/photo%20gallery/photo_6134328616255427966_w.jpg", alt: "Personal gallery photo 5" },
-                    { src: "images/photo%20gallery/photo_6134328616255428008_w.jpg", alt: "Personal gallery photo 6" },
-                    { src: "images/photo%20gallery/photo_6201901083320323538_w.jpg", alt: "Personal gallery photo 7" },
-                    { src: "images/photo%20gallery/photo_6204084391290539053_w.jpg", alt: "Personal gallery photo 8" },
-                    { src: "images/photo%20gallery/photo_6204084391290539054_w.jpg", alt: "Personal gallery photo 9" },
-                    { src: "images/photo%20gallery/photo_6204084391290539055_w.jpg", alt: "Personal gallery photo 10" },
-                    { src: "images/photo%20gallery/photo_6204084391290539063_w.jpg", alt: "Personal gallery photo 11" },
-                    { src: "images/photo%20gallery/photo_6204084391290539069_w.jpg", alt: "Personal gallery photo 12" },
-                    { src: "images/photo%20gallery/photo_6204084391290539070_w.jpg", alt: "Personal gallery photo 13" },
-                    { src: "images/photo%20gallery/photo_6204084391290539072_w.jpg", alt: "Personal gallery photo 14" },
-                    { src: "images/photo%20gallery/photo_6204084391290539074_w.jpg", alt: "Personal gallery photo 15" },
-                    { src: "images/photo%20gallery/photo_6204084391290539165_w.jpg", alt: "Personal gallery photo 16" },
-                    { src: "images/photo%20gallery/photo_6208491976920254333_y.jpg", alt: "Personal gallery photo 17" },
-                    { src: "images/photo%20gallery/photo_6210743776733938688_y.jpg", alt: "Personal gallery photo 18" },
-                    { src: "images/photo%20gallery/photo_6303064150301067431_y.jpg", alt: "Personal gallery photo 19" },
-                    { src: "images/photo%20gallery/photo_6320898147302968486_w.jpg", alt: "Personal gallery photo 20" },
-                    { src: "images/photo%20gallery/photo_6320898147302968488_w.jpg", alt: "Personal gallery photo 21" },
-                    { src: "images/photo%20gallery/photo_6323209505428148428_w.jpg", alt: "Personal gallery photo 22" },
-                    { src: "images/photo%20gallery/photo_6323209505428148458_w.jpg", alt: "Personal gallery photo 23" },
-                    { src: "images/photo%20gallery/photo_6323209505428148463_w.jpg", alt: "Personal gallery photo 24" },
-                    { src: "images/photo%20gallery/photo_6327602617018075383_y.jpg", alt: "Personal gallery photo 25" },
-                    { src: "images/photo%20gallery/photo_6327602617018075384_y.jpg", alt: "Personal gallery photo 26" }
+
+                albums: [
+                    {
+                        id: "family",
+                        number: "01",
+                        title: "Family",
+                        description: "The people I call home.",
+                        cover: "coverpic.jpg",
+
+                        photos: [
+                            "coverpic.jpg",
+                            "photo_6174969933268634638_y.jpg",
+                            "photo_6174969933268634674_y.jpg",
+                            "photo_6244259322100040121_y.jpg",
+                            "photo_6244259322100040123_y.jpg",
+                            "photo_6244259322100040135_y.jpg",
+                            "photo_6244259322100040193_y.jpg",
+                            "photo_6244259322100040217_y.jpg"
+                        ]
+                    },
+
+                    {
+                        id: "friends",
+                        number: "02",
+                        title: "Friends",
+                        description: "Life is better with them.",
+                        cover: "graduation pic in peace sign.jpg",
+
+                        photos: [
+                            "graduation pic in peace sign.jpg",
+                            "photo_6061929718346356658_y.jpg",
+                            "photo_6091379858123460322_w.jpg",
+                            "photo_6091379858123460330_w.jpg",
+                            "photo_6134328616255427966_w.jpg",
+                            "photo_6134328616255428008_w.jpg",
+                            "photo_6174969933268634642_y.jpg",
+                            "photo_6174969933268634643_y.jpg",
+                            "photo_6174969933268634644_y.jpg",
+                            "photo_6201901083320323538_w.jpg",
+                            "photo_6204084391290539053_w.jpg",
+                            "photo_6204084391290539054_w.jpg",
+                            "photo_6204084391290539055_w.jpg",
+                            "photo_6204084391290539063_w.jpg",
+                            "photo_6204084391290539069_w.jpg",
+                            "photo_6204084391290539070_w.jpg",
+                            "photo_6204084391290539072_w.jpg",
+                            "photo_6204084391290539074_w.jpg",
+                            "photo_6204084391290539165_w.jpg",
+                            "photo_6208491976920254333_y.jpg",
+                            "photo_6210743776733938688_y.jpg",
+                            "photo_6303064150301067431_y.jpg",
+                            "photo_6314449150825056221_y.jpg",
+                            "photo_6320898147302968486_w.jpg",
+                            "photo_6320898147302968488_w.jpg",
+                            "photo_6323209505428148428_w.jpg",
+                            "photo_6323209505428148458_w.jpg",
+                            "photo_6323209505428148463_w.jpg",
+                            "photo_6327602617018075383_y.jpg",
+                            "photo_6327602617018075384_y.jpg"
+                        ]
+                    }
                 ]
             };
         },
 
         computed: {
+            currentAlbum() {
+                return this.albums.find(album => album.id === this.activeAlbum);
+            },
+
+            photos() {
+                if (!this.currentAlbum) return [];
+
+                return this.currentAlbum.photos.map((file, index) => ({
+                    src: this.imagePath(this.currentAlbum.id, file),
+                    alt: this.currentAlbum.title + " photo " + (index + 1)
+                }));
+            },
+
             selectedIndex() {
-                return this.photos.findIndex(
-                    photo => photo.src === this.selected?.src
-                );
+                return this.photos.findIndex(photo => photo.src === this.selected?.src);
             }
         },
 
         methods: {
+            imagePath(folder, file) {
+                return "images/" + folder + "/" + encodeURIComponent(file);
+            },
+
+            openAlbum(album) {
+                this.activeAlbum = album.id;
+                this.selected = null;
+
+                this.$nextTick(() => {
+                    const modalBody = document.querySelector("#infoPanel .modal-body");
+
+                    if (modalBody) modalBody.scrollTop = 0;
+                });
+            },
+
+            backToAlbums() {
+                this.activeAlbum = null;
+                this.selected = null;
+
+                this.$nextTick(() => {
+                    const modalBody = document.querySelector("#infoPanel .modal-body");
+
+                    if (modalBody) modalBody.scrollTop = 0;
+                });
+            },
+
             async open(photo) {
                 this.selected = photo;
 
@@ -65,17 +137,17 @@ function mountPortfolioComponent() {
             },
 
             previousPhoto() {
-                const index =
-                    (this.selectedIndex - 1 + this.photos.length)
-                    % this.photos.length;
+                if (!this.photos.length) return;
+
+                const index = (this.selectedIndex - 1 + this.photos.length) % this.photos.length;
 
                 this.selected = this.photos[index];
             },
 
             nextPhoto() {
-                const index =
-                    (this.selectedIndex + 1)
-                    % this.photos.length;
+                if (!this.photos.length) return;
+
+                const index = (this.selectedIndex + 1) % this.photos.length;
 
                 this.selected = this.photos[index];
             },
@@ -91,11 +163,7 @@ function mountPortfolioComponent() {
             restoreCursor() {
                 const cursor = document.getElementById("sparkleCursor");
 
-                if (
-                    cursor &&
-                    this.$refs.cursorLayer &&
-                    this.$refs.cursorLayer.contains(cursor)
-                ) {
+                if (cursor && this.$refs.cursorLayer && this.$refs.cursorLayer.contains(cursor)) {
                     document.body.appendChild(cursor);
                 }
             }
@@ -106,85 +174,122 @@ function mountPortfolioComponent() {
         },
 
         template: `
-            <div class="gallery-grid">
+            <div v-if="!activeAlbum">
 
-                <button
-                    v-for="photo in photos"
-                    :key="photo.src"
-                    type="button"
-                    class="gallery-card"
-                    @click="open(photo)"
-                >
-                    <img
-                        :src="photo.src"
-                        :alt="photo.alt"
-                        loading="lazy"
-                    >
-                </button>
+                <p class="album-intro">
+                    A collection of little moments with the people who make my life special.
+                </p>
+
+                <div class="album-grid">
+
+                    <button v-for="album in albums" :key="album.id"
+                        type="button" class="album-card" @click="openAlbum(album)">
+
+                        <span class="album-cover">
+                            <img :src="imagePath(album.id, album.cover)" :alt="album.title + ' album cover'">
+                        </span>
+
+                        <span class="album-information">
+
+                            <span class="album-number">
+                                ALBUM {{ album.number }}
+                            </span>
+
+                            <span class="album-title">
+                                {{ album.title }}
+                            </span>
+
+                            <span class="album-description">
+                                {{ album.description }}
+                            </span>
+
+                            <span class="album-count">
+                                {{ album.photos.length }} PHOTOS
+                            </span>
+
+                            <span class="album-open">
+                                OPEN ALBUM
+                                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                            </span>
+
+                        </span>
+
+                    </button>
+
+                </div>
+
+                <p class="album-footer">
+                    Some moments deserve to be kept forever. ♡
+                </p>
 
             </div>
 
-            <dialog
-                ref="preview"
-                class="gallery-preview"
+            <div v-else>
+
+                <button type="button" class="portfolio-button album-back" @click="backToAlbums">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                    Back to Albums
+                </button>
+
+                <div class="album-heading">
+
+                    <span>{{ currentAlbum.number }} / ALBUM COLLECTION</span>
+
+                    <h2>{{ currentAlbum.title }}.</h2>
+
+                    <p>{{ currentAlbum.description }}</p>
+
+                    <span>{{ photos.length }} PHOTOS</span>
+
+                </div>
+
+                <div class="gallery-grid">
+
+                    <button v-for="photo in photos" :key="photo.src"
+                        type="button" class="gallery-card" @click="open(photo)">
+
+                        <img :src="photo.src" :alt="photo.alt" loading="lazy">
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <dialog ref="preview" class="gallery-preview"
                 aria-label="Photo preview"
                 @close="restoreCursor"
                 @keydown.left.stop.prevent="previousPhoto"
                 @keydown.right.stop.prevent="nextPhoto"
-                @keydown.esc.stop
-            >
+                @keydown.esc.stop>
 
                 <div class="gallery-preview-header">
 
                     <form method="dialog">
-
-                        <button
-                            type="submit"
-                            class="portfolio-button"
-                        >
+                        <button type="submit" class="portfolio-button">
                             Close photo
                         </button>
-
                     </form>
 
-                    <span
-                        class="gallery-counter"
-                        aria-live="polite"
-                    >
+                    <span class="gallery-counter" aria-live="polite">
                         {{ selectedIndex + 1 }} / {{ photos.length }}
                     </span>
 
                 </div>
 
-                <div
-                    class="gallery-navigation"
-                    v-if="selected"
-                >
+                <div class="gallery-navigation" v-if="selected">
 
-                    <button
-                        type="button"
-                        class="gallery-arrow"
-                        aria-label="Previous photo"
-                        @click="previousPhoto"
-                    >
+                    <button type="button" class="gallery-arrow"
+                        aria-label="Previous photo" @click="previousPhoto">
                         &#10094;
                     </button>
 
                     <figure>
-
-                        <img
-                            :src="selected.src"
-                            :alt="selected.alt"
-                        >
-
+                        <img :src="selected.src" :alt="selected.alt">
                     </figure>
 
-                    <button
-                        type="button"
-                        class="gallery-arrow"
-                        aria-label="Next photo"
-                        @click="nextPhoto"
-                    >
+                    <button type="button" class="gallery-arrow"
+                        aria-label="Next photo" @click="nextPhoto">
                         &#10095;
                     </button>
 
@@ -194,11 +299,7 @@ function mountPortfolioComponent() {
                     Use the arrows to browse photos
                 </p>
 
-                <div
-                    ref="cursorLayer"
-                    class="gallery-cursor-layer"
-                    aria-hidden="true"
-                ></div>
+                <div ref="cursorLayer" class="gallery-cursor-layer" aria-hidden="true"></div>
 
             </dialog>
         `
