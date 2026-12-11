@@ -1036,33 +1036,46 @@ function openPanel(index) {
     previousFocus = document.activeElement;
 
     if (section === "resources") {
+
         panelContent.innerHTML = `
-            <p class="panel-label">07 / CREDITS</p> 
-            <h1 class="panel-title" id="panelTitle">Resources &amp; Credits</h1>
+            <p class="panel-label">07 / CREDITS</p>
+            <h1 class="panel-title" id="panelTitle">
+                Resources &amp; Credits
+            </h1>
             <div class="resources-page">
                 <p role="status">Loading resources…</p>
             </div>
         `;
-        loadResourceCredits(panelContent.querySelector(".resources-page"));
+
+        loadResourceCredits(
+            panelContent.querySelector(".resources-page")
+        );
+
     } else if (section) {
+
         const template = document.getElementById(
             section + "-panel"
-    );
+        );
+
         panelContent.replaceChildren(
             template.content.cloneNode(true)
-    );
+        );
 
         if (section === "guestbook") {
 
             unmountPanel = mountGuestBookComponent();
 
+        } else {
+
+            unmountPanel = mountPortfolioComponent();
+
+        }
+
     } else {
 
-        unmountPanel = mountPortfolioComponent();
+        panelContent.innerHTML = panelData[index];
 
     }
-
-} else {
 
     infoPanel.querySelector(".modal-body").scrollTop = 0;
 
@@ -1071,24 +1084,39 @@ function openPanel(index) {
 }
 
 async function loadResourceCredits(container) {
+
     try {
+
         const response = await fetch("resources.html");
+
         if (!response.ok) {
             throw new Error("Could not load resources");
         }
 
         const documentText = await response.text();
-        const resourcePage = new DOMParser().parseFromString(documentText, "text/html");
-        const sections = resourcePage.querySelectorAll("main > section");
+
+        const resourcePage = new DOMParser().parseFromString(
+            documentText,
+            "text/html"
+        );
+
+        const sections = resourcePage.querySelectorAll(
+            "main > section"
+        );
+
         if (!sections.length) {
             throw new Error("No resource sections found");
         }
 
         container.replaceChildren(...sections);
+
     } catch {
+
         container.querySelector('[role="status"]').textContent =
             "Resources could not load. Close this panel and try again.";
+
     }
+
 }
 
 infoPanel.addEventListener("hidden.bs.modal", function () {
