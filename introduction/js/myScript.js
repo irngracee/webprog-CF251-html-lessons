@@ -1193,7 +1193,7 @@ async function loadResourceCredits(container) {
 
     try {
 
-        const response = await fetch("resources.html");
+        const response = await fetch("resources.html", { cache: "no-store" });
 
         if (!response.ok) {
             throw new Error("Could not load resources");
