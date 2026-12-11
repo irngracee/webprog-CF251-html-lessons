@@ -184,6 +184,17 @@
                     </span>
                 </button>
 
+                <button type="button" class="portfolio-slide" id="slide-guestbook" data-index="7" data-section="guestbook">
+                    <img src="images/background.png" alt="Guest Book" draggable="false">
+                    <span class="slide-overlay"></span>
+                    <span class="slide-content">
+                        <span class="slide-label"> 08 / LITTLE NOTES </span>
+                        <span class="slide-title"> Guest Book </span>
+                        <span class="slide-description"> Leave a little piece of yourself here. </span>
+                        <span class="explore"> EXPLORE ↗ </span>
+                    </span>
+                </button>
+
             </div>
 
         </div>
@@ -200,7 +211,7 @@
             <div class="slide-counter">
                 <span id="currentSlide">01</span>
                 <span class="counter-divider">/</span>
-                <span id="totalSlides">07</span>
+                <span id="totalSlides">08</span>
             </div>
 
             <button class="btn arrow-button" id="nextButton"
@@ -219,6 +230,12 @@
         </p>
 
     </main>
+
+    <template id="guestbook-panel">
+        <p class="panel-label"> 08 / LITTLE NOTES &amp; MEMORIES </p>
+        <h1 class="panel-title" id="panelTitle"> The <em>Guest Book.</em> </h1>
+        <div id="guestbook-app"></div>
+    </template>
 
     <template id="gallery-panel">
         <p class="panel-label">06 / MEMORIES</p>

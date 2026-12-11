@@ -210,3 +210,250 @@ function mountPortfolioComponent() {
 
     return () => app.unmount();
 }
+
+function mountGuestBookComponent() {
+
+    const container = document.getElementById("guestbook-app");
+
+    if (!container) {
+        return null;
+    }
+
+    if (!window.Vue) {
+        container.textContent = "Guest Book could not load.";
+        return null;
+    }
+
+    const { createApp } = Vue;
+
+    const GuestBook = {
+
+        data() {
+            return {
+                name: "",
+                message: "",
+                entries: [],
+                feedback: "",
+                storageKey: "igg_guestbook_entries"
+            };
+        },
+
+        mounted() {
+
+            try {
+                const savedEntries = localStorage.getItem(
+                    this.storageKey
+                );
+
+                if (savedEntries) {
+                    const parsed = JSON.parse(savedEntries);
+
+                    if (Array.isArray(parsed)) {
+                        this.entries = parsed;
+                    }
+                }
+            } catch (error) {
+                this.feedback = "Saved notes could not be loaded.";
+            }
+
+        },
+
+        methods: {
+
+            addEntry() {
+
+                if (!this.message.trim()) {
+                    this.feedback = "Please write a message first.";
+                    return;
+                }
+
+                if (
+                    this.name.length > 50 ||
+                    this.message.length > 500
+                ) {
+                    this.feedback = "Please shorten your entry.";
+                    return;
+                }
+
+                const entry = {
+                    id: Date.now() + "-" + Math.random().toString(36).slice(2),
+                    name: this.name.trim() || "Anonymous",
+                    message: this.message.trim(),
+                    date: new Date().toLocaleDateString("en-PH", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric"
+                    })
+                };
+
+                const updatedEntries = [
+                    entry,
+                    ...this.entries
+                ];
+
+                try {
+
+                    localStorage.setItem(
+                        this.storageKey,
+                        JSON.stringify(updatedEntries)
+                    );
+
+                    this.entries = updatedEntries;
+
+                    this.name = "";
+                    this.message = "";
+
+                    this.feedback =
+                        "Thank you for leaving a lovely note!";
+
+                } catch (error) {
+
+                    this.feedback =
+                        "Your note could not be saved. Please try again.";
+
+                }
+
+            }
+
+        },
+
+        template: `
+
+            <section class="guestbook">
+
+                <p class="guestbook-intro">
+                    Before you go, leave a little piece of yourself here.
+                    Your thoughts, kind words, and little messages
+                    are always welcome.
+                </p>
+
+                <form
+                    class="guestbook-form"
+                    @submit.prevent="addEntry"
+                >
+
+                    <h2>Leave me a note ♡</h2>
+
+                    <p class="guestbook-form-description">
+                        A little message can make someone's day.
+                    </p>
+
+                    <label for="guestName">
+                        YOUR NAME (OPTIONAL)
+                    </label>
+
+                    <input
+                        type="text"
+                        id="guestName"
+                        v-model.trim="name"
+                        placeholder="Your name or nickname"
+                        maxlength="50"
+                    >
+
+                    <label for="guestMessage">
+                        YOUR MESSAGE
+                    </label>
+
+                    <textarea
+                        id="guestMessage"
+                        v-model.trim="message"
+                        placeholder="Write something lovely..."
+                        rows="5"
+                        maxlength="500"
+                        required
+                    ></textarea>
+
+                    <span class="guestbook-character-count">
+                        {{ message.length }} / 500
+                    </span>
+
+                    <button
+                        type="submit"
+                        class="guestbook-submit"
+                        :disabled="!message.trim()"
+                    >
+                        SIGN THE GUEST BOOK
+
+                        <i class="bi bi-send"></i>
+                    </button>
+
+                    <p
+                        v-if="feedback"
+                        class="guestbook-feedback"
+                        role="status"
+                    >
+                        {{ feedback }}
+                    </p>
+
+                    <p class="guestbook-storage-note">
+                        Notes are saved in this browser only.
+                    </p>
+
+                </form>
+
+                <div class="guestbook-heading">
+
+                    <h2>Little notes from you.</h2>
+
+                    <span>
+                        {{ entries.length }}
+                        {{ entries.length === 1 ? "ENTRY" : "ENTRIES" }}
+                    </span>
+
+                </div>
+
+                <div
+                    v-if="entries.length === 0"
+                    class="guestbook-empty"
+                >
+
+                    <i class="bi bi-envelope-paper-heart"></i>
+
+                    <h3>No notes yet.</h3>
+
+                    <p>Be the first to leave a little message!</p>
+
+                </div>
+
+                <transition-group
+                    name="guest-note"
+                    tag="div"
+                    class="guestbook-grid"
+                >
+
+                    <article
+                        v-for="entry in entries"
+                        :key="entry.id"
+                        class="guestbook-note"
+                    >
+
+                        <i class="bi bi-heart guestbook-heart"></i>
+
+                        <h3>{{ entry.name }}</h3>
+
+                        <p>{{ entry.message }}</p>
+
+                        <span>{{ entry.date }}</span>
+
+                    </article>
+
+                </transition-group>
+
+                <p class="guestbook-footer">
+                    Thank you for visiting my little corner
+                    of the internet. ♡
+                </p>
+
+            </section>
+
+        `
+
+    };
+
+    const app = createApp(GuestBook);
+
+    app.mount(container);
+
+    return () => app.unmount();
+
+}

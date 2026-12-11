@@ -1045,12 +1045,24 @@ function openPanel(index) {
         `;
         loadResourceCredits(panelContent.querySelector(".resources-page"));
     } else if (section) {
-        const template = document.getElementById(section + "-panel");
-        panelContent.replaceChildren(template.content.cloneNode(true));
-        unmountPanel = mountPortfolioComponent();
+        const template = document.getElementById(
+            section + "-panel"
+    );
+        panelContent.replaceChildren(
+            template.content.cloneNode(true)
+    );
+
+        if (section === "guestbook") {
+
+            unmountPanel = mountGuestBookComponent();
+
     } else {
-        panelContent.innerHTML = panelData[index];
+
+        unmountPanel = mountPortfolioComponent();
+
     }
+
+} else {
 
     infoPanel.querySelector(".modal-body").scrollTop = 0;
 
