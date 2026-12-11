@@ -1037,6 +1037,7 @@ function openPanel(index) {
 
     if (section === "resources") {
         panelContent.innerHTML = `
+            <p class="panel-label">07 / CREDITS</p> 
             <h1 class="panel-title" id="panelTitle">Resources &amp; Credits</h1>
             <div class="resources-page">
                 <p role="status">Loading resources…</p>
