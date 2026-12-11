@@ -923,7 +923,10 @@ const panelData = [
 
         <article class="project-card">
 
-            <i class="bi bi-geo-alt project-icon"></i>
+            <div class="project-card-top">
+                <i class="bi bi-geo-alt project-icon"></i>
+                <img src="images/projectlogo/GoSafe.jpg" alt="GoSafe logo" class="project-logo">
+            </div>
 
             <span class="project-category">
                 01 / RESEARCH PROJECT
@@ -947,7 +950,10 @@ const panelData = [
 
         <article class="project-card">
 
-            <i class="bi bi-bag-heart project-icon"></i>
+            <div class="project-card-top">
+                <i class="bi bi-bag-heart project-icon"></i>
+                <img src="images/projectlogo/beadybadoobee.png" alt="Beadybadoobee logo" class="project-logo">
+            </div>
 
             <span class="project-category">
                 02 / E-COMMERCE &amp; POS
@@ -971,7 +977,10 @@ const panelData = [
 
         <article class="project-card">
 
-            <i class="bi bi-wallet2 project-icon"></i>
+            <div class="project-card-top">
+                <i class="bi bi-wallet2 project-icon"></i>
+                <img src="images/projectlogo/LOOM.png" alt="LOOM logo" class="project-logo">
+            </div>
 
             <span class="project-category">
                 03 / PERSONAL FINANCE
