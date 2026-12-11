@@ -1,5 +1,6 @@
 function mountPortfolioComponent() {
     const container = document.getElementById("gallery-app");
+
     if (!window.Vue) {
         container.textContent = "This section could not load. Refresh the page to try again.";
         return null;
@@ -41,32 +42,171 @@ function mountPortfolioComponent() {
                 ]
             };
         },
+
+        computed: {
+            selectedIndex() {
+                return this.photos.findIndex(
+                    photo => photo.src === this.selected?.src
+                );
+            }
+        },
+
         methods: {
             async open(photo) {
                 this.selected = photo;
+
                 await this.$nextTick();
-                this.$refs.preview.showModal();
+
+                if (!this.$refs.preview.open) {
+                    this.$refs.preview.showModal();
+                }
+
+                this.moveCursor();
+            },
+
+            previousPhoto() {
+                const index =
+                    (this.selectedIndex - 1 + this.photos.length)
+                    % this.photos.length;
+
+                this.selected = this.photos[index];
+            },
+
+            nextPhoto() {
+                const index =
+                    (this.selectedIndex + 1)
+                    % this.photos.length;
+
+                this.selected = this.photos[index];
+            },
+
+            moveCursor() {
+                const cursor = document.getElementById("sparkleCursor");
+
+                if (cursor && this.$refs.cursorLayer) {
+                    this.$refs.cursorLayer.appendChild(cursor);
+                }
+            },
+
+            restoreCursor() {
+                const cursor = document.getElementById("sparkleCursor");
+
+                if (
+                    cursor &&
+                    this.$refs.cursorLayer &&
+                    this.$refs.cursorLayer.contains(cursor)
+                ) {
+                    document.body.appendChild(cursor);
+                }
             }
         },
+
+        beforeUnmount() {
+            this.restoreCursor();
+        },
+
         template: `
             <div class="gallery-grid">
-                <button v-for="photo in photos" :key="photo.src" type="button"
-                    class="gallery-card" @click="open(photo)">
-                    <img :src="photo.src" :alt="photo.alt" loading="lazy">
+
+                <button
+                    v-for="photo in photos"
+                    :key="photo.src"
+                    type="button"
+                    class="gallery-card"
+                    @click="open(photo)"
+                >
+                    <img
+                        :src="photo.src"
+                        :alt="photo.alt"
+                        loading="lazy"
+                    >
                 </button>
+
             </div>
-            <dialog ref="preview" class="gallery-preview" aria-label="Photo preview">
-                <form method="dialog">
-                    <button type="submit" class="portfolio-button">Close photo</button>
-                </form>
-                <figure v-if="selected">
-                    <img :src="selected.src" :alt="selected.alt">
-                </figure>
+
+            <dialog
+                ref="preview"
+                class="gallery-preview"
+                aria-label="Photo preview"
+                @close="restoreCursor"
+                @keydown.left.stop.prevent="previousPhoto"
+                @keydown.right.stop.prevent="nextPhoto"
+                @keydown.esc.stop
+            >
+
+                <div class="gallery-preview-header">
+
+                    <form method="dialog">
+
+                        <button
+                            type="submit"
+                            class="portfolio-button"
+                        >
+                            Close photo
+                        </button>
+
+                    </form>
+
+                    <span
+                        class="gallery-counter"
+                        aria-live="polite"
+                    >
+                        {{ selectedIndex + 1 }} / {{ photos.length }}
+                    </span>
+
+                </div>
+
+                <div
+                    class="gallery-navigation"
+                    v-if="selected"
+                >
+
+                    <button
+                        type="button"
+                        class="gallery-arrow"
+                        aria-label="Previous photo"
+                        @click="previousPhoto"
+                    >
+                        &#10094;
+                    </button>
+
+                    <figure>
+
+                        <img
+                            :src="selected.src"
+                            :alt="selected.alt"
+                        >
+
+                    </figure>
+
+                    <button
+                        type="button"
+                        class="gallery-arrow"
+                        aria-label="Next photo"
+                        @click="nextPhoto"
+                    >
+                        &#10095;
+                    </button>
+
+                </div>
+
+                <p class="gallery-preview-hint">
+                    Use the arrows to browse photos
+                </p>
+
+                <div
+                    ref="cursorLayer"
+                    class="gallery-cursor-layer"
+                    aria-hidden="true"
+                ></div>
+
             </dialog>
         `
     };
 
     const app = createApp(PhotoGallery);
+
     app.mount(container);
+
     return () => app.unmount();
 }
