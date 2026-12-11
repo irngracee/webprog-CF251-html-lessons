@@ -905,18 +905,13 @@ const panelData = [
     </div>
     
     <section class="projects-section">
-    <p class="projects-label">
-        FROM IDEAS TO REALITY
-    </p>
 
-    <h2 class="projects-title">
-        My <em>Projects.</em>
-    </h2>
+    <p class="projects-label">FROM IDEAS TO REALITY</p>
+
+    <h2 class="projects-title">My <em>Projects.</em></h2>
 
     <p class="projects-description">
-        A collection of projects I have worked on
-        throughout my academic journey, where I applied
-        my skills, creativity, and knowledge in technology.
+        A collection of projects I have worked on throughout my academic journey, where I applied my skills, creativity, and knowledge in technology.
     </p>
 
     <div class="projects-grid">
@@ -925,19 +920,15 @@ const panelData = [
 
             <div class="project-card-top">
                 <i class="bi bi-geo-alt project-icon"></i>
-                <img src="images/projectlogo/GoSafe.jpg" alt="GoSafe logo" class="project-logo">
+                <img src="images/project%20logo/GoSafe.jpg" alt="GoSafe logo" class="project-logo">
             </div>
 
-            <span class="project-category">
-                01 / RESEARCH PROJECT
-            </span>
+            <span class="project-category">01 / RESEARCH PROJECT</span>
 
             <h3>GoSafe</h3>
 
             <p>
-                GoSafe is a mobile application designed to assist students during emergencies within STI College
-                Global City. It aims to notify the school nurse, security guard, or parents whenever a student 
-                needs immediate assistance. The application was developed as a prototype without database integration.
+                GoSafe is a mobile application designed to assist students during emergencies within STI College Global City. It aims to notify the school nurse, security guard, or parents whenever a student needs immediate assistance. The application was developed as a prototype without database integration.
             </p>
 
             <div class="project-tags">
@@ -952,19 +943,15 @@ const panelData = [
 
             <div class="project-card-top">
                 <i class="bi bi-bag-heart project-icon"></i>
-                <img src="images/projectlogo/beadybadoobee.png" alt="Beadybadoobee logo" class="project-logo">
+                <img src="images/project%20logo/beadybadoobee.png" alt="Beadybadoobee logo" class="project-logo">
             </div>
 
-            <span class="project-category">
-                02 / E-COMMERCE &amp; POS
-            </span>
+            <span class="project-category">02 / E-COMMERCE &amp; POS</span>
 
             <h3>Beadybadoobee</h3>
 
             <p>
-                An web-app designed for an accessories
-                business, featuring product browsing and
-                a purchasing experience for customers.
+                A web application designed for an accessories business, featuring product browsing and a purchasing experience for customers.
             </p>
 
             <div class="project-tags">
@@ -979,19 +966,15 @@ const panelData = [
 
             <div class="project-card-top">
                 <i class="bi bi-wallet2 project-icon"></i>
-                <img src="images/projectlogo/LOOM.png" alt="LOOM logo" class="project-logo">
+                <img src="images/project%20logo/LOOM.png" alt="LOOM logo" class="project-logo">
             </div>
 
-            <span class="project-category">
-                03 / PERSONAL FINANCE
-            </span>
+            <span class="project-category">03 / PERSONAL FINANCE</span>
 
             <h3>LOOM</h3>
 
             <p>
-                Learning to Own Our Money — a personal
-                finance application designed to help users
-                manage expenses, budgets, and financial goals.
+                Learning to Own Our Money — a personal finance application designed to help users manage expenses, budgets, and financial goals.
             </p>
 
             <div class="project-tags">
@@ -1008,9 +991,7 @@ const panelData = [
 
             <h3>Future Project</h3>
 
-            <p>
-                More creations and ideas coming soon.
-            </p>
+            <p>More creations and ideas coming soon.</p>
 
         </article>
 
