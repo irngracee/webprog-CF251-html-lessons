@@ -890,13 +890,12 @@ const panelData = [
 
             <div class="card detail-card h-100">
 
-                <span>07 / FRAMEWORK</span>
+                <span>07 / E-COMMERCE</span>
 
-                <h2>Bootstrap</h2>
+                <h2>Shopify</h2>
 
                 <p>
-                    Building responsive websites using
-                    Bootstrap components and its grid system.
+                    Creating and customising online stores, managing product collections, and designing e-commerce websites.
                 </p>
 
             </div>
@@ -904,6 +903,113 @@ const panelData = [
         </div>
 
     </div>
+    
+    <section class="projects-section">
+    <p class="projects-label">
+        FROM IDEAS TO REALITY
+    </p>
+
+    <h2 class="projects-title">
+        My <em>Projects.</em>
+    </h2>
+
+    <p class="projects-description">
+        A collection of projects I have worked on
+        throughout my academic journey, where I applied
+        my skills, creativity, and knowledge in technology.
+    </p>
+
+    <div class="projects-grid">
+
+        <article class="project-card">
+
+            <i class="bi bi-geo-alt project-icon"></i>
+
+            <span class="project-category">
+                01 / RESEARCH PROJECT
+            </span>
+
+            <h3>GoSafe</h3>
+
+            <p>
+                GoSafe is a mobile application designed to assist students during emergencies within STI College
+                Global City. It aims to notify the school nurse, security guard, or parents whenever a student 
+                needs immediate assistance. The application was developed as a prototype without database integration.
+            </p>
+
+            <div class="project-tags">
+                <span>Mobile Application</span>
+                <span>Research</span>
+                <span>UI/UX</span>
+            </div>
+
+        </article>
+
+        <article class="project-card">
+
+            <i class="bi bi-bag-heart project-icon"></i>
+
+            <span class="project-category">
+                02 / E-COMMERCE &amp; POS
+            </span>
+
+            <h3>Beadybadoobee</h3>
+
+            <p>
+                An web-app designed for an accessories
+                business, featuring product browsing and
+                a purchasing experience for customers.
+            </p>
+
+            <div class="project-tags">
+                <span>C#</span>
+                <span>.NET MAUI</span>
+                <span>E-Commerce</span>
+            </div>
+
+        </article>
+
+        <article class="project-card">
+
+            <i class="bi bi-wallet2 project-icon"></i>
+
+            <span class="project-category">
+                03 / PERSONAL FINANCE
+            </span>
+
+            <h3>LOOM</h3>
+
+            <p>
+                Learning to Own Our Money — a personal
+                finance application designed to help users
+                manage expenses, budgets, and financial goals.
+            </p>
+
+            <div class="project-tags">
+                <span>Java</span>
+                <span>Android Studio</span>
+                <span>UI/UX</span>
+            </div>
+
+        </article>
+
+        <article class="project-card future-project">
+
+            <i class="bi bi-plus-lg project-icon"></i>
+
+            <h3>Future Project</h3>
+
+            <p>
+                More creations and ideas coming soon.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
     `,
 
     `

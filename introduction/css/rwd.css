@@ -1869,3 +1869,136 @@ body.dark-mode .loader {
     }
 
 }
+
+.projects-section {
+    margin-top: 65px;
+    padding-top: 40px;
+    border-top: 1px solid var(--gold);
+}
+
+.projects-label {
+    color: var(--hunter);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.projects-title {
+    color: var(--forest);
+    font-size: clamp(35px, 5vw, 65px);
+    margin-bottom: 15px;
+}
+
+.projects-description {
+    color: var(--moss);
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 700px;
+    margin-bottom: 35px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--ivory);
+    color: var(--forest);
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    padding: 30px;
+    min-height: 280px;
+    transition: transform 0.3s,
+                box-shadow 0.3s,
+                border-color 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--forest);
+    box-shadow: 0 10px 25px rgba(31, 87, 59, 0.12);
+}
+
+.project-icon {
+    color: var(--forest);
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.project-category {
+    color: var(--hunter);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.project-card h3 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: var(--moss);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.project-tags span {
+    color: var(--forest);
+    background-color: var(--beige);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 10px;
+}
+
+.future-project {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-style: dashed;
+    background-color: transparent;
+}
+
+.future-project .project-icon {
+    color: var(--olive);
+}
+
+.future-project p {
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+
+    .projects-section {
+        margin-top: 40px;
+        padding-top: 30px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .project-card {
+        padding: 25px;
+        min-height: 240px;
+    }
+
+    .project-card h3 {
+        font-size: 26px;
+    }
+
+}
